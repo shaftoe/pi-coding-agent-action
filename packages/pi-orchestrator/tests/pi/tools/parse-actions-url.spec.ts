@@ -98,6 +98,16 @@ describe('parseActionsUrl', () => {
     );
   });
 
+  test.each(['', '   '])('falls back to public GitHub for empty serverUrl %j', server => {
+    expect(parseActionsUrl(RUN_URL, server)).toEqual(RUN_PARAMS);
+  });
+
+  test('reports an unusable configured server URL clearly', () => {
+    expect(() => parseActionsUrl(RUN_URL, 'not a URL')).toThrow(
+      'Invalid configured GitHub server URL: not a URL'
+    );
+  });
+
   test.each([
     ['0', undefined, 'run_id'],
     ['9007199254740992', undefined, 'run_id'],
@@ -141,6 +151,13 @@ describe('parse_actions_url tool', () => {
     expect(result.details).toEqual(expected);
     expect(result.structuredContent).toEqual(expected);
     expect(result.content).toEqual([{ type: 'text', text: JSON.stringify(expected, null, 2) }]);
+  });
+
+  test('falls back to public GitHub when the context serverUrl is empty', async () => {
+    const tool = parseActionsUrlToolFactory(createProvider(''));
+    const result = await tool.execute('empty-server', { url: RUN_URL }, undefined, undefined, ctx);
+    expect(result.isError).not.toBe(true);
+    expect(result.details).toEqual(RUN_PARAMS);
   });
 
   test('uses the configured enterprise server', async () => {

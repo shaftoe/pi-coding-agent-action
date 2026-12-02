@@ -43,6 +43,10 @@ function parseId(value: string, label: string): number {
  * and one trailing slash are ignored. Other URL shapes are rejected rather
  * than guessed. HTTP is allowed for self-hosted servers, but origins must match.
  *
+ * An empty or blank `serverUrl` falls back to public GitHub (mirroring
+ * `buildActionRunUrl`), and an unusable configured server produces a clear
+ * error instead of `Invalid URL`.
+ *
  * Forgejo/Codeberg URLs must not be passed here: their run numbers are not
  * necessarily API run IDs and require platform-specific resolution.
  */
@@ -60,7 +64,13 @@ export function parseActionsUrl(
     throw new Error('Expected an HTTP(S) Actions URL without embedded credentials.');
   }
 
-  const server = new URL(serverUrl);
+  const effectiveServerUrl = serverUrl.trim() || 'https://github.com';
+  let server: URL;
+  try {
+    server = new URL(effectiveServerUrl);
+  } catch {
+    throw new Error(`Invalid configured GitHub server URL: ${effectiveServerUrl}`);
+  }
   if (url.origin !== server.origin) {
     throw new Error(`Actions URL must use the configured GitHub server: ${server.origin}.`);
   }
