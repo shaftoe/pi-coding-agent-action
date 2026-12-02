@@ -42,6 +42,8 @@ function parseId(value: string, label: string): number {
  * Parse a run or job URL on the configured GitHub server. Queries, fragments,
  * and one trailing slash are ignored. Other URL shapes are rejected rather
  * than guessed. HTTP is allowed for self-hosted servers, but origins must match.
+ * A URL on the right origin but outside a configured Enterprise path prefix
+ * gets a dedicated error naming the expected prefix.
  *
  * An empty or blank `serverUrl` falls back to public GitHub (mirroring
  * `buildActionRunUrl`), and an unusable configured server produces a clear
@@ -75,7 +77,11 @@ export function parseActionsUrl(
     throw new Error(`Actions URL must use the configured GitHub server: ${server.origin}.`);
   }
   const prefix = server.pathname.replace(/\/$/, '');
-  const path = url.pathname.startsWith(`${prefix}/`) ? url.pathname.slice(prefix.length) : '';
+  const matchesPrefix = url.pathname === prefix || url.pathname.startsWith(`${prefix}/`);
+  if (prefix && !matchesPrefix) {
+    throw new Error(`Actions URL must start with ${server.origin}${prefix}/.`);
+  }
+  const path = matchesPrefix ? url.pathname.slice(prefix.length) : '';
   const match =
     /^\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-]+)\/actions\/runs\/([0-9]+)(?:\/job\/([0-9]+))?\/?$/.exec(
       path

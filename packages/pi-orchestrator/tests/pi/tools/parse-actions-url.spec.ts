@@ -92,10 +92,16 @@ describe('parseActionsUrl', () => {
     );
   });
 
-  test('rejects paths outside a configured server prefix', () => {
+  test('names the expected Enterprise prefix when the path is outside it', () => {
     expect(() => parseActionsUrl(RUN_URL, 'https://github.com/prefix')).toThrow(
-      'Expected /<owner>'
+      'Actions URL must start with https://github.com/prefix/.'
     );
+  });
+
+  test('falls back to the generic shape message inside the Enterprise prefix', () => {
+    expect(() =>
+      parseActionsUrl('https://github.com/prefix/foo/bar/not-actions', 'https://github.com/prefix')
+    ).toThrow('Expected /<owner>/<repo>/actions/runs/<run_id>[/job/<job_id>].');
   });
 
   test.each(['', '   '])('falls back to public GitHub for empty serverUrl %j', server => {
