@@ -41,7 +41,7 @@ export const MISSING_PROVIDER_MESSAGE =
 
 export const MISSING_MODEL_MESSAGE =
   'Missing required input: `model`. ' +
-  'Set it to the desired model (e.g. "claude-sonnet-4-5", "gpt-4o"). ' +
+  'Set it to the desired model (e.g. "claude-sonnet-4-6", "gpt-4o"). ' +
   'See https://github.com/shaftoe/pi-coding-agent-action#usage for details.';
 
 // ---------------------------------------------------------------------------

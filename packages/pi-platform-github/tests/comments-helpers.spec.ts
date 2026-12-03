@@ -63,7 +63,7 @@ function buildDeps(
 function buildMetadata(overrides: Partial<CommentMetadata> = {}): CommentMetadata {
   return {
     provider: 'anthropic',
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     executionDuration: Temporal.Duration.from({ seconds: 30 }),
     ...overrides,
   };
@@ -191,18 +191,18 @@ describe('buildActionRunUrl', () => {
 describe('formatModelMetadata', () => {
   test('returns provider/model when both are present, no thinking level', () => {
     const { thinkingLevel: _, ...metadata } = buildMetadata();
-    expect(formatModelMetadata(metadata)).toBe('Model: anthropic/claude-sonnet-4-5');
+    expect(formatModelMetadata(metadata)).toBe('Model: anthropic/claude-sonnet-4-6');
   });
 
   test('omits thinking level when set to "off"', () => {
     expect(formatModelMetadata(buildMetadata({ thinkingLevel: 'off' }))).toBe(
-      'Model: anthropic/claude-sonnet-4-5'
+      'Model: anthropic/claude-sonnet-4-6'
     );
   });
 
   test('includes thinking level when set to a non-off value', () => {
     expect(formatModelMetadata(buildMetadata({ thinkingLevel: 'medium' }))).toBe(
-      'Model: anthropic/claude-sonnet-4-5 (thinking: medium)'
+      'Model: anthropic/claude-sonnet-4-6 (thinking: medium)'
     );
   });
 
@@ -319,7 +319,7 @@ describe('buildMetadataFooter', () => {
         sessionStats: buildStats({ totalTokens: 12_345, cost: 0.15 }),
       })
     );
-    expect(footer).toContain('Model: anthropic/claude-sonnet-4-5 (thinking: high)');
+    expect(footer).toContain('Model: anthropic/claude-sonnet-4-6 (thinking: high)');
     expect(footer).toContain('Time: 2m 30s');
     expect(footer).toContain('Tokens: 12.3K');
     expect(footer).toContain('Cost: $0.15');

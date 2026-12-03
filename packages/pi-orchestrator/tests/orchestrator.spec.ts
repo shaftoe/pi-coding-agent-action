@@ -60,7 +60,7 @@ describe('ActionOrchestrator', () => {
     const getInputMock = vi.fn((name: string) => {
       const defaults: Record<string, string> = {
         provider: 'anthropic',
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         token: 'test-token',
         thinking_level: '',
         prompt: '',
@@ -89,7 +89,7 @@ describe('ActionOrchestrator', () => {
     // Default config (matches what gatherActionsConfig produces with default inputs)
     defaultConfig = {
       provider: 'anthropic',
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       token: 'test-token',
       thinkingLevel: '',
       promptInput: '',
@@ -192,7 +192,7 @@ describe('ActionOrchestrator', () => {
 
       expectFactoryCalledWith(mockPiFactory, mockCore, mockProvider, {
         provider: 'anthropic',
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         token: 'test-token',
       });
     });
@@ -349,7 +349,7 @@ describe('ActionOrchestrator', () => {
       expect(text).toBe('Your tests are ready!');
       expect(metadata).toMatchObject({
         provider: 'anthropic',
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         executionDuration: expect.any(Temporal.Duration),
       });
     });
@@ -1428,7 +1428,7 @@ describe('ActionOrchestrator', () => {
       const getInputMock = vi.fn((name: string) => {
         const inputs: Record<string, string> = {
           provider: 'anthropic',
-          model: 'claude-sonnet-4-5',
+          model: 'claude-sonnet-4-6',
           token: 'test-token',
           thinking_level: '',
           prompt: '',

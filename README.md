@@ -943,7 +943,7 @@ The SDK's `streaming` mode (the default) protects prefixes during long tool exec
   with:
     github_token: ${{ secrets.GITHUB_TOKEN }}
     provider: anthropic
-    model: claude-sonnet-4-5
+    model: claude-sonnet-4-6
     token: ${{ secrets.ANTHROPIC_API_KEY }}
     cache_warming: idle
 ```

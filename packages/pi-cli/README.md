@@ -28,7 +28,7 @@ deltas go to stderr.
 | `<prompt>` (positional) | ✅ | The instruction to send to the agent. |
 | `--repo <owner/repo>` | ✅ | Target repository, e.g. `shaftoe/pi-coding-agent-action`. |
 | `--provider <id>` | ✅ | LLM provider id — see the [provider env table](#provider-env-table) below. |
-| `--model <id>` | ✅ | LLM model id (e.g. `claude-sonnet-4-5`). |
+| `--model <id>` | ✅ | LLM model id (e.g. `claude-sonnet-4-6`). |
 | `--cwd <path>` | no | Working directory for the agent. Default: `process.cwd()`. |
 | `--server-url <url>` | no | Git host server URL. Default: `https://github.com`. |
 | `--verbose` | no | Show debug-level logs on stderr. Mutually exclusive with `--quiet`. |
@@ -86,7 +86,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 pnpm run pi-cli run "explain what packages/pi-orchestrator does" \
   --repo shaftoe/pi-coding-agent-action \
   --provider anthropic \
-  --model claude-sonnet-4-5
+  --model claude-sonnet-4-6
 ```
 
 ## Tests

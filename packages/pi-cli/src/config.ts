@@ -24,7 +24,7 @@ export interface CliRunArgs {
   prompt: string;
   /** LLM provider id (e.g. 'anthropic'). */
   provider: string;
-  /** LLM model id (e.g. 'claude-sonnet-4-5'). */
+  /** LLM model id (e.g. 'claude-sonnet-4-6'). */
   model: string;
   /** Working directory. Defaults to process.cwd() in the caller. */
   cwd: string;

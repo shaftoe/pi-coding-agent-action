@@ -61,7 +61,7 @@ const mockPlatformProvider = createMockProvider();
 
 /** Default agent config for tests in this file. */
 const defaultConfig = {
-  model: 'claude-sonnet-4-5',
+  model: 'claude-sonnet-4-6',
   provider: 'anthropic',
   token: 'test-token',
   thinkingLevel: 'off' as const,

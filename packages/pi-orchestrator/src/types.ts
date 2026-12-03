@@ -374,7 +374,7 @@ export interface CommentMetadata {
   actionVersion?: string;
   /** LLM provider (e.g., "anthropic", "openai") */
   provider?: string;
-  /** Model identifier (e.g., "claude-sonnet-4-5") */
+  /** Model identifier (e.g., "claude-sonnet-4-6") */
   model?: string;
   /** Thinking/reasoning level (e.g., "off", "low", "medium", "high") */
   thinkingLevel?: string;

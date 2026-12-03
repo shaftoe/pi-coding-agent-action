@@ -240,13 +240,13 @@ describe('createFinalComment', () => {
     const body = 'Test result';
     const metadata = {
       provider: 'anthropic',
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
     };
 
     const arg = await runFinalComment(deps, body, metadata);
 
     expect(arg).toMatchObject({
-      body: expect.stringContaining('Model: anthropic/claude-sonnet-4-5'),
+      body: expect.stringContaining('Model: anthropic/claude-sonnet-4-6'),
     });
   });
 
@@ -255,7 +255,7 @@ describe('createFinalComment', () => {
     const body = 'Test result';
     const metadata = {
       provider: 'anthropic',
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       thinkingLevel: 'medium',
     };
 
@@ -271,7 +271,7 @@ describe('createFinalComment', () => {
     const body = 'Test result';
     const metadata = {
       provider: 'anthropic',
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       thinkingLevel: 'off',
     };
 
@@ -393,7 +393,7 @@ describe('createFinalComment', () => {
     const body = 'Test';
     const metadata = {
       provider: 'anthropic',
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       executionDuration: Temporal.Duration.from({ seconds: 10 }),
     };
 

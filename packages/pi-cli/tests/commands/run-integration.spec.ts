@@ -102,7 +102,7 @@ function makeArgs(overrides: Partial<RunCommandArgs> = {}): RunCommandArgs {
     prompt: 'say hello',
     repo: 'shaftoe/pi-coding-agent-action',
     provider: 'anthropic',
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     cwd: '/tmp/pi-cli-test',
     serverUrl: 'https://forge.l3x.in',
     platform: 'forgejo',

@@ -58,7 +58,7 @@ function createCoreWithWarningCapture(): { core: any; messages: string[] } {
 
 /** Default agent config used by most tests in this file. */
 const defaultAgentConfig = {
-  model: 'claude-sonnet-4-5',
+  model: 'claude-sonnet-4-6',
   provider: 'anthropic',
   token: 'test-token',
   thinkingLevel: 'off',
@@ -109,7 +109,7 @@ const mockPlatformProvider = createMockProvider();
  */
 function createRealAgent(): InstanceType<typeof Agent> {
   return new Agent(mockCoreAdapter as any, mockPlatformProvider, {
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     provider: 'anthropic',
     token: 'test-token',
     thinkingLevel: 'off',
@@ -121,7 +121,7 @@ describe('Agent', () => {
   describe('constructor', () => {
     test('constructs without error when token is provided', () => {
       const agent = new Agent(mockCoreAdapter as any, mockPlatformProvider, {
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         provider: 'anthropic',
         token: 'sk-12345',
         thinkingLevel: 'off',
@@ -141,7 +141,7 @@ describe('Agent', () => {
       // API-key setup moved from the constructor to ready() in the
       // ModelRuntime migration, so verify at the ready() level.
       const agent = new Agent(adapter as any, mockPlatformProvider, {
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         provider: 'anthropic',
         token: '',
         thinkingLevel: 'off',
@@ -155,7 +155,7 @@ describe('Agent', () => {
 
     test('stores model, provider, and thinking level', () => {
       const agent = new Agent(mockCoreAdapter as any, mockPlatformProvider, {
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         provider: 'anthropic',
         token: 'test-token',
         thinkingLevel: 'medium',
@@ -1189,7 +1189,7 @@ describe('Agent', () => {
   describe('loadedTools validation', () => {
     test('throws error when loadedTools contains unknown tool names', async () => {
       const agent = new Agent(mockCoreAdapter as any, mockPlatformProvider, {
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         provider: 'anthropic',
         token: 'test-token',
         thinkingLevel: 'off',
@@ -1204,7 +1204,7 @@ describe('Agent', () => {
 
     test('error message lists available tools for discoverability', async () => {
       const agent = new Agent(mockCoreAdapter as any, mockPlatformProvider, {
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         provider: 'anthropic',
         token: 'test-token',
         thinkingLevel: 'off',
@@ -1235,7 +1235,7 @@ describe('Agent', () => {
 
     test('succeeds without validation when loadedTools is undefined', async () => {
       const agent = new Agent(mockCoreAdapter as any, mockPlatformProvider, {
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         provider: 'anthropic',
         token: 'test-token',
         thinkingLevel: 'off',
@@ -1356,12 +1356,16 @@ describe('Agent', () => {
   });
 
   describe('thinking level clamping', () => {
-    // claude-sonnet-4-5 supports off–high but NOT xhigh.
+    // claude-haiku-4-5 is a reasoning model that supports off–high but NOT
+    // xhigh/max (no thinkingLevelMap entries), so requesting xhigh clamps to
+    // high. claude-sonnet-4-6 can't be used here: it maps `max`, so xhigh
+    // would clamp to max instead.
     test('clamps unsupported xhigh to high and warns', async () => {
       const { core: testCore, messages: warnings } = createCoreWithWarningCapture();
 
       const agent = new Agent(testCore as any, mockPlatformProvider, {
         ...defaultAgentConfig,
+        model: 'claude-haiku-4-5',
         thinkingLevel: 'xhigh',
       });
 
@@ -1374,7 +1378,7 @@ describe('Agent', () => {
       const warning = warnings.find(m => m.startsWith('[thinking]'));
       expect(warning).toBeDefined();
       expect(warning).toContain('xhigh');
-      expect(warning).toContain('claude-sonnet-4-5');
+      expect(warning).toContain('claude-haiku-4-5');
       expect(warning).toContain('high');
       // The supported-levels list should exclude xhigh.
       expect(warning).toContain('off, minimal, low, medium, high');

@@ -12,7 +12,7 @@ describe('gatherCliConfig', () => {
   const baseArgs = {
     prompt: 'fix the tests',
     provider: 'anthropic',
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     cwd: '/some/workspace',
   };
 
@@ -20,7 +20,7 @@ describe('gatherCliConfig', () => {
     const config = gatherCliConfig(baseArgs, 'sk-ant-test');
 
     expect(config.provider).toBe('anthropic');
-    expect(config.model).toBe('claude-sonnet-4-5');
+    expect(config.model).toBe('claude-sonnet-4-6');
     expect(config.token).toBe('sk-ant-test');
     expect(config.promptInput).toBe('fix the tests');
     expect(config.cwd).toBe('/some/workspace');

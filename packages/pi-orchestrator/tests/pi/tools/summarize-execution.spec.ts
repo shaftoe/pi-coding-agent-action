@@ -17,7 +17,7 @@ function assistantMessage(overrides: Record<string, unknown> = {}) {
     content: [{ type: 'text', text: 'The build failed due to a missing dependency.' }],
     api: 'anthropic-messages',
     provider: 'anthropic',
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     usage: { input: 10, output: 5, total: 15, cost: { total: 0 } },
     stopReason: 'stop',
     timestamp: Date.now(),
@@ -30,7 +30,7 @@ function makeCtx(overrides: Record<string, unknown> = {}) {
   const complete = vi.fn(async () => assistantMessage());
   return {
     ctx: {
-      model: { id: 'claude-sonnet-4-5', provider: 'anthropic' },
+      model: { id: 'claude-sonnet-4-6', provider: 'anthropic' },
       modelRegistry: { complete },
       ...overrides,
     } as never,
@@ -68,7 +68,7 @@ describe('summarize_text tool', () => {
       { systemPrompt: string; messages: unknown[] },
       { maxTokens: number },
     ];
-    expect(model.id).toBe('claude-sonnet-4-5');
+    expect(model.id).toBe('claude-sonnet-4-6');
     expect(context.messages).toHaveLength(1);
     expect(context.messages[0]).toMatchObject({ role: 'user', content: 'a'.repeat(500) });
     expect(options.maxTokens).toBeGreaterThan(0);
@@ -78,7 +78,7 @@ describe('summarize_text tool', () => {
     expect(firstText(result)).toContain('missing dependency');
     expect(result.details).toMatchObject({
       summary: 'The build failed due to a missing dependency.',
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       input_chars: 500,
     });
     expect(result.details.cancelled).toBeUndefined();

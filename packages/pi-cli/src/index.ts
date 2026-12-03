@@ -63,7 +63,7 @@ export function buildProgram(): Command {
       'Target repository (e.g. shaftoe/pi-coding-agent-action).'
     )
     .requiredOption('--provider <id>', 'LLM provider id (e.g. anthropic, openai, google).')
-    .requiredOption('--model <id>', 'LLM model id (e.g. claude-sonnet-4-5).')
+    .requiredOption('--model <id>', 'LLM model id (e.g. claude-sonnet-4-6).')
     .option('--cwd <path>', 'Working directory for the agent.', process.cwd())
     .option(
       '--server-url <url>',

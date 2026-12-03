@@ -210,11 +210,11 @@ describe('parseMcpServers', () => {
 
 describe('validateRequiredInputs', () => {
   test('does not throw when both provider and model are non-empty', () => {
-    expect(() => validateRequiredInputs('anthropic', 'claude-sonnet-4-5')).not.toThrow();
+    expect(() => validateRequiredInputs('anthropic', 'claude-sonnet-4-6')).not.toThrow();
   });
 
   test('throws the documented missing-provider message when provider is empty', () => {
-    expect(() => validateRequiredInputs('', 'claude-sonnet-4-5')).toThrow(MISSING_PROVIDER_MESSAGE);
+    expect(() => validateRequiredInputs('', 'claude-sonnet-4-6')).toThrow(MISSING_PROVIDER_MESSAGE);
   });
 
   test('throws the documented missing-model message when model is empty', () => {
@@ -230,7 +230,7 @@ describe('validateRequiredInputs', () => {
     expect(MISSING_PROVIDER_MESSAGE).toMatch(/anthropic/);
     expect(MISSING_PROVIDER_MESSAGE).toMatch(/openai/);
     expect(MISSING_PROVIDER_MESSAGE).toMatch(/google/);
-    expect(MISSING_MODEL_MESSAGE).toMatch(/claude-sonnet-4-5/);
+    expect(MISSING_MODEL_MESSAGE).toMatch(/claude-sonnet-4-6/);
     expect(MISSING_MODEL_MESSAGE).toMatch(/gpt-4o/);
   });
 });

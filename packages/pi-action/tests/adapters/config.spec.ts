@@ -32,7 +32,7 @@ import { gatherActionsConfig, parseGistExpiration } from '../../src/adapters/con
 function mockCore(overrides: Record<string, string> = {}): void {
   const defaults: Record<string, string> = {
     provider: 'anthropic',
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     token: 'test-token',
     thinking_level: '',
     prompt: '',
