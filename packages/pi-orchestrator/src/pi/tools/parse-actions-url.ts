@@ -81,7 +81,7 @@ export function parseActionsUrl(
   if (prefix && !matchesPrefix) {
     throw new Error(`Actions URL must start with ${server.origin}${prefix}/.`);
   }
-  const path = matchesPrefix ? url.pathname.slice(prefix.length) : '';
+  const path = url.pathname.slice(prefix.length);
   const match =
     /^\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-]+)\/actions\/runs\/([0-9]+)(?:\/job\/([0-9]+))?\/?$/.exec(
       path
