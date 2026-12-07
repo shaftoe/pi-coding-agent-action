@@ -399,6 +399,7 @@ export function gatherActionsConfig(): PiConfig {
   const diffMaxLines = parsePositiveIntInput(core.getInput('diff_max_lines'));
   const diffMaxBytes = parsePositiveIntInput(core.getInput('diff_max_bytes'));
   const prNumber = parsePositiveIntInput(core.getInput('pr_number'));
+  const issueNumber = parsePositiveIntInput(core.getInput('issue_number'));
 
   // --- Session sharing inputs --------------------------------------------
   const githubToken = core.getInput('github_token') || undefined;
@@ -441,5 +442,6 @@ export function gatherActionsConfig(): PiConfig {
     ...(diffMaxBytes ? { diffMaxBytes } : {}),
     ...(diffIgnorePatterns?.length ? { diffIgnorePatterns } : {}),
     ...(prNumber ? { prNumber } : {}),
+    ...(issueNumber ? { issueNumber } : {}),
   };
 }

@@ -121,16 +121,21 @@ export async function run() {
   // Build PlatformContext from the @actions/github singleton
   const githubCtx = github.context as { actor?: string; sha?: string };
 
-  // When pr_number is provided (e.g. workflow_dispatch), override the
-  // issue number so all downstream tools target the specified PR.
+  // Explicit target inputs override the issue number from the triggering event.
+  // pr_number takes precedence if both inputs are set.
   const prNumber = config.prNumber;
-  const issueNumber = prNumber ?? github.context.issue.number;
+  const issueNumber = prNumber ?? config.issueNumber ?? github.context.issue.number;
 
   // Build the payload, injecting a pull_request stub when pr_number is set
   // so that isPR() and getContextType() work without event-specific context.
+  // For explicitly-targeted issues, clear an event PR marker and inject
+  // the issue stub so prompt enrichment and context tools identify the issue.
   const payload = { ...(github.context.payload as Record<string, unknown>) };
   if (prNumber) {
     payload.pull_request = payload.pull_request ?? { number: prNumber };
+  } else if (config.issueNumber) {
+    delete payload.pull_request;
+    payload.issue = payload.issue ?? { number: config.issueNumber };
   }
 
   // Resolve the effective server URL. The `server_url` input overrides the

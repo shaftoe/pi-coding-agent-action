@@ -334,6 +334,15 @@ describe('gatherActionsConfig', () => {
       expect(gatherActionsConfig().githubToken).toBe('ghp_secret');
     });
 
+    test('parses issue_number when provided', () => {
+      mockCore({ issue_number: '123' });
+      expect(gatherActionsConfig().issueNumber).toBe(123);
+    });
+
+    test('omits issueNumber when issue_number is empty', () => {
+      expect(gatherActionsConfig().issueNumber).toBeUndefined();
+    });
+
     test('does not auto-enable exportSessionHtml at config time (orchestrator responsibility)', () => {
       mockCore({ share_session: 'true', export_session_html: 'false' });
       const config = gatherActionsConfig();
