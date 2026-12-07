@@ -199,16 +199,15 @@ export class ActionOrchestrator {
   /**
    * Compose the result text that feeds the success/error comment bodies.
    *
-   * Without `collapseIntermediateOutput` this is the raw concatenation
-   * (`result`). When enabled, intermediate messages fold under a
+   * Without `collapseIntermediateOutput`, completed assistant messages are
+   * joined with blank lines. When enabled, intermediate messages fold under a
    * `<details>` block via {@link buildCollapsedBody}. The fallback to
-   * `result` keeps the final output in the body for a run whose
-   * `message_end` events were missed — without it, such a run would post
-   * an empty completion comment.
+   * `result` keeps the output in the body for a run whose `message_end` events
+   * were missed — without it, such a run could post an empty comment.
    */
   private buildResultBody(result: string, messages: string[]): string {
     if (!this.config.collapseIntermediateOutput) {
-      return result;
+      return messages.join('\n\n') || result;
     }
     return buildCollapsedBody(messages) || result;
   }

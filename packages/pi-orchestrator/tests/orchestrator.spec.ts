@@ -365,7 +365,7 @@ describe('ActionOrchestrator', () => {
       expect(text).toBe('✅ Agent session completed');
     });
 
-    test('posts the raw concatenation when collapse_intermediate_output is off', async () => {
+    test('separates assistant messages with blank lines when collapse_intermediate_output is off', async () => {
       setAgentRunResult(mockPiAgent, {
         result: 'checking the diffchecking again## All green',
         messages: ['checking the diff', 'checking again', '## All green'],
@@ -375,7 +375,7 @@ describe('ActionOrchestrator', () => {
       await orchestrator.execute();
 
       const [text] = getFinalCommentCall(mockGit);
-      expect(text).toBe('checking the diffchecking again## All green');
+      expect(text).toBe('checking the diff\n\nchecking again\n\n## All green');
     });
 
     test('folds intermediate messages when collapse_intermediate_output is on', async () => {
