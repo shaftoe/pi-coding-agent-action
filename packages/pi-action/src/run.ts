@@ -16,6 +16,7 @@ import { RealCoreAdapter } from './adapters/core-adapter';
 import { RealGitAdapter } from './adapters/git-adapter';
 import { createRealPiAgent } from './adapters/pi-agent-adapter';
 import { gatherActionsConfig, parseBooleanInput } from './adapters/config';
+import { resolveRunTarget } from './target';
 import { ActionsOutputSink } from './adapters/output-sink';
 import {
   createGitHubPlatformProvider,
@@ -121,22 +122,14 @@ export async function run() {
   // Build PlatformContext from the @actions/github singleton
   const githubCtx = github.context as { actor?: string; sha?: string };
 
-  // Explicit target inputs override the issue number from the triggering event.
-  // pr_number takes precedence if both inputs are set.
-  const prNumber = config.prNumber;
-  const issueNumber = prNumber ?? config.issueNumber ?? github.context.issue.number;
-
-  // Build the payload, injecting a pull_request stub when pr_number is set
-  // so that isPR() and getContextType() work without event-specific context.
-  // For explicitly-targeted issues, clear an event PR marker and inject
-  // the issue stub so prompt enrichment and context tools identify the issue.
-  const payload = { ...(github.context.payload as Record<string, unknown>) };
-  if (prNumber) {
-    payload.pull_request = payload.pull_request ?? { number: prNumber };
-  } else if (config.issueNumber) {
-    delete payload.pull_request;
-    payload.issue = payload.issue ?? { number: config.issueNumber };
-  }
+  // Explicit target inputs (pr_number / issue_number) override the issue
+  // number from the triggering event; pr_number takes precedence. The payload
+  // is adjusted so context tools target the explicit issue/PR.
+  const { issueNumber, payload } = resolveRunTarget(
+    github.context.payload,
+    github.context.issue.number,
+    config
+  );
 
   // Resolve the effective server URL. The `server_url` input overrides the
   // runner-advertised `GITHUB_SERVER_URL` (via `github.context.serverUrl`) —
