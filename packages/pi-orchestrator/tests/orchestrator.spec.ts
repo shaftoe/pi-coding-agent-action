@@ -127,6 +127,7 @@ describe('ActionOrchestrator', () => {
     // Create mock Pi agent
     const runMock = vi.fn(async () => ({
       result: 'Here are your tests!',
+      messages: [],
       sessionStats: undefined,
       error: undefined,
     }));
