@@ -42,9 +42,9 @@
   "dependencies": {
     "@alexanderfortin/pi-orchestrator": "workspace:*",
     "@alexanderfortin/pi-platform-github": "workspace:*",
-    "@earendil-works/pi-agent-core": "^1.9.0",
-    "@earendil-works/pi-ai": "^1.9.0",
-    "@earendil-works/pi-coding-agent": "^1.9.0"
+    "@earendil-works/pi-agent-core": "^1.9.1",
+    "@earendil-works/pi-ai": "^1.9.1",
+    "@earendil-works/pi-coding-agent": "^1.9.1"
   },
   "devDependencies": {
     "@actions/github": "^9.1.1",
@@ -55,12 +55,12 @@
     "@semantic-release/github": "^12.0.11",
     "@semantic-release/npm": "^13.2.0",
     "@semantic-release/release-notes-generator": "^14.1.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
-    "fallow": "^3.55.0",
+    "fallow": "^3.56.0",
     "prettier": "^3.10.2",
     "semantic-release": "^25.0.9",
     "tsx": "^4.23.15",
