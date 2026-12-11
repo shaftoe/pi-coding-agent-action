@@ -215,7 +215,7 @@ async function fetchIssueContextFromAPI(
  *
  * When triggered via workflow_dispatch with a pr_number, and no comment is
  * available, a default instruction is generated if a prompt input is not
- * provided.
+ * provided. Explicit issue targets require a prompt input.
  *
  * In all cases, if an issue/PR is available in the current context, its title
  * and description are prepended for additional context.
@@ -243,11 +243,10 @@ export async function getPrompt(
   // Fall back to comment-based prompt
   const comment = await getComment(deps);
   if (!comment) {
-    // When no comment is found (e.g. workflow_dispatch), check if we have an
-    // issue/PR number in context. Only generate a default instruction for
-    // workflow_dispatch events where a pr_number was explicitly provided.
+    // When no comment is found (e.g. workflow_dispatch), generate a default
+    // instruction for an explicitly targeted PR. Issues still require a prompt.
     const isWorkflowDispatch = deps.context.eventName === 'workflow_dispatch';
-    if (isWorkflowDispatch && deps.context.issue?.number) {
+    if (isWorkflowDispatch && deps.context.issue?.number && isPR(deps)) {
       const defaultInstruction = 'Review this pull request and provide feedback';
       deps.logger.info(
         `[getPrompt] No comment found; using default instruction for PR #${deps.context.issue.number}`

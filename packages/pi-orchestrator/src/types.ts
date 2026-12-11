@@ -358,6 +358,13 @@ export interface PiConfig extends DiffConfig {
    */
   prNumber?: number;
   /**
+   * Explicit issue number for workflow_dispatch support.
+   *
+   * When provided without `prNumber`, the action targets the specified issue
+   * instead of deriving the issue/PR number from the triggering event.
+   */
+  issueNumber?: number;
+  /**
    * Fold intermediate assistant messages (all but the last) in the posted
    * comment body under a collapsible `<details>` block, so only the final
    * output renders expanded. Also applies to the `response` output, which
