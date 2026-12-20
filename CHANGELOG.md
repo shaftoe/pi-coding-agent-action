@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.32.0] - 2026-12-20
+
+### Added
+
+- add GitHubActions-URL parameter-parser tool (#440)
+
+### Changed
+
+- **deps**: bump dependencies, Pi sdk to v1.10.0
+- **deps**: bump dependencies, Pi sdk to v1.9.0
+- **deps**: bump Pi sdk to v1.8.0
+- **deps**: bump Pi sdk to v1.9.1
+
+### Fixed
+
+- **pi-orchestrator**: separate intermediate output regardless (#441)
+
 ## [2.31.0] - 2026-11-28
 
 ### Added
@@ -764,7 +781,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README link corrections
 - Codecov action updated, removed double build
 
-[unreleased]: https://github.com/shaftoe/pi-coding-agent-action/compare/v2.31.0...HEAD
+[unreleased]: https://github.com/shaftoe/pi-coding-agent-action/compare/v2.32.0...HEAD
+[2.32.0]: https://github.com/shaftoe/pi-coding-agent-action/compare/v2.31.0...v2.32.0
 [2.31.0]: https://github.com/shaftoe/pi-coding-agent-action/compare/v2.30.2...v2.31.0
 [2.30.2]: https://github.com/shaftoe/pi-coding-agent-action/compare/v2.30.1...v2.30.2
 [2.30.1]: https://github.com/shaftoe/pi-coding-agent-action/compare/v2.30.0...v2.30.1

@@ -1,6 +1,6 @@
 {
   "name": "@alexanderfortin/pi-platform-github",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",

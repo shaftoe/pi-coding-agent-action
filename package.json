@@ -1,6 +1,6 @@
 {
   "name": "pi-coding-agent-action",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "private": true,
   "description": "CI/CD Action to integrate Pi coding agent in workflows",
   "scripts": {
