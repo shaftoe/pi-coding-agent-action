@@ -200,9 +200,9 @@ jobs:
 > [!TIP]
 > The `get_issue_or_pr_thread` tool returns both regular comments and inline review comments (with file path and line information). Telling the agent to call it first is all you need to provide full review context — no special configuration required.
 
-### On-Demand PR Reviews (`workflow_dispatch`)
+### On-Demand Issue or PR Runs (`workflow_dispatch`)
 
-Use the `pr_number` input to run the agent against any pull request on demand, without requiring a triggering comment or event. This is ideal for manual reviews triggered via the GitHub Actions "Run workflow" button or from other automation pipelines.
+Use the `pr_number` or `issue_number` input to run the agent against a specific pull request or issue on demand, without requiring a comment-triggering event. This is ideal for manual runs from the GitHub Actions "Run workflow" button or from other automation pipelines. If both inputs are set, `pr_number` takes precedence.
 
 When `pr_number` is provided:
 
@@ -210,6 +210,8 @@ When `pr_number` is provided:
 - PR context (title, description) is fetched from the GitHub API and included in the prompt.
 - If no `prompt` input is provided, a default instruction ("Review this pull request and provide feedback") is used.
 - Reactions are automatically skipped since there is no triggering comment.
+
+When `issue_number` is provided, the action targets that issue, fetches its title and description for prompt context, and posts the result as an issue comment. You must provide a `prompt` for issue runs; the default instruction is PR-review-specific.
 
 #### Example: manual trigger from the GitHub UI
 
@@ -249,6 +251,19 @@ jobs:
           token: ${{ secrets.API_KEY }}
           pr_number: ${{ inputs.pr_number }}
           prompt: ${{ inputs.instruction }}
+```
+
+#### Example: target an issue manually
+
+```yaml
+- uses: shaftoe/pi-coding-agent-action@v2
+  with:
+    github_token: ${{ secrets.GITHUB_TOKEN }}
+    provider: ${{ vars.PROVIDER }}
+    model: ${{ vars.MODEL }}
+    token: ${{ secrets.API_KEY }}
+    issue_number: ${{ inputs.issue_number }}
+    prompt: 'Analyze this issue and suggest a solution'
 ```
 
 #### Example: triggered by another workflow
@@ -973,7 +988,8 @@ Set `cache_warming: off` to disable warming entirely. Warming requires a known c
 | `mcp_servers`                  | MCP servers to connect, as JSON. Either a bare map (`{"name": {"command": ...}}` / `{"name": {"url": ...}}`) or the `mcp.json` shape (`{"mcpServers": {...}, "autoEnableCodemode": true}`). `headers`/`env` values may use `${NAME}` env references                                                                                                                                                         | No       | -                         |
 | `model`                        | Model to use (e.g., gpt-5.4, gpt-4o, gemini-2.5-pro)                                                                                                                                                                                                                                                                                                                                                        | Yes      | -                         |
 | `platform`                     | Git hosting platform the action is running on: `github` (default), `codeberg`, `forgejo`, or `gitea` (alias for `forgejo`). Determines platform-specific behaviour such as the action-run URL format in the "View action run" footer. The platform is **no longer auto-detected** from the server URL — set it explicitly when running on Forgejo/Codeberg/Gitea (e.g. `platform: forgejo`)                 | No       | `github`                  |
-| `pr_number`                    | Pull request number to target. Use with `workflow_dispatch` to run the agent on a specific PR without a triggering event. When set, the action fetches PR context from the API and targets all operations at the specified PR                                                                                                                                                                               | No       | -                         |
+| `pr_number`                    | Pull request number to target. Use with `workflow_dispatch` to run the agent on a specific PR without a triggering event. When set, the action fetches PR context from the API and targets all operations at the specified PR. Takes precedence over `issue_number`                                                                                                                                             | No       | -                         |
+| `issue_number`                 | Issue number to target. Use with `workflow_dispatch` to run the agent on a specific issue without a triggering event. When set, the action fetches issue context and targets the final comment and issue tools at that issue. Ignored when `pr_number` is set                                                                                                                                                  | No       | -                         |
 | `prompt`                       | Optional prompt to send to the agent (skips comment extraction)                                                                                                                                                                                                                                                                                                                                             | No       | -                         |
 | `provider`                     | LLM provider (openai, google, anthropic, amazon-bedrock, etc.)                                                                                                                                                                                                                                                                                                                                              | Yes      | -                         |
 | `refresh_model_catalog`        | Refresh the provider's model catalog from pi.dev at startup so models newer than the bundled SDK resolve. Set to `false` to skip the network round-trip and shorten boot time (the bundled model list is used instead)                                                                                                                                                                                      | No       | `true`                    |

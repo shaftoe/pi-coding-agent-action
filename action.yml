@@ -141,7 +141,12 @@ inputs:
     default: 'true'
 
   pr_number:
-    description: 'Pull request number to target. Use this with workflow_dispatch to run the agent on a specific PR without a triggering event. When set, the action fetches PR context and posts the result as a comment on the specified PR.'
+    description: 'Pull request number to target. Use this with workflow_dispatch to run the agent on a specific PR without a triggering event. When set, the action fetches PR context and posts the result as a comment on the specified PR. Takes precedence over issue_number if both are set.'
+    required: false
+    default: ''
+
+  issue_number:
+    description: 'Issue number to target. Use this with workflow_dispatch to run the agent on a specific issue without a triggering event. When set, the action fetches issue context and posts the result as a comment on the specified issue. Ignored when pr_number is set.'
     required: false
     default: ''
 

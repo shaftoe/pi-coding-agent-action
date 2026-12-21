@@ -1060,3 +1060,61 @@ describe('getPrompt with workflow_dispatch + pr_number', () => {
     expect(result).toContain('Review this pull request and provide feedback');
   });
 });
+
+describe('getPrompt with workflow_dispatch + issue_number (explicit issue target)', () => {
+  test('returns undefined when no comment and no prompt input (issues require a prompt)', async () => {
+    const { getPrompt } = await contextModule;
+    const deps = createTestDepsWithOctokit({
+      eventName: 'workflow_dispatch',
+      issue: { number: 200 },
+      payload: { issue: { number: 200 } },
+    });
+
+    const result = await getPrompt(deps);
+    expect(result).toBeUndefined();
+  });
+
+  test('uses prompt input enriched with API-fetched issue context', async () => {
+    const { getPrompt } = await contextModule;
+    const deps = createTestDepsWithOctokit(
+      {
+        eventName: 'workflow_dispatch',
+        issue: { number: 200 },
+        payload: { issue: { number: 200 } },
+      },
+      { title: 'Broken build', number: 200, body: 'The build fails on main' }
+    );
+
+    const result = await getPrompt(deps, 'Analyze this issue and suggest a solution');
+    expect(result).toBeDefined();
+    expect(result).toContain('Issue/PR #200: Broken build');
+    expect(result).toContain('The build fails on main');
+    expect(result).toContain('Instruction:');
+    expect(result).toContain('Analyze this issue and suggest a solution');
+    expect(result).not.toContain('Review this pull request');
+  });
+
+  test('falls back to the raw prompt when the API fetch fails', async () => {
+    const { getPrompt } = await contextModule;
+    const deps = {
+      ...createTestDeps({
+        eventName: 'workflow_dispatch',
+        issue: { number: 200 },
+        payload: { issue: { number: 200 } },
+      }),
+      octokit: {
+        rest: {
+          issues: {
+            get: async () => {
+              throw new Error('API failure');
+            },
+          },
+        },
+      } as any,
+    };
+
+    const result = await getPrompt(deps, 'Analyze this issue');
+    // Prompt input without enrichable context comes back as-is.
+    expect(result).toBe('Analyze this issue');
+  });
+});
